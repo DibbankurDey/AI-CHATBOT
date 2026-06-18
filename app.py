@@ -30,8 +30,9 @@ st.markdown("""
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
     
     /* Main Layout Styling */
-    html, body, [class*="css"] {
+    html, body, [class*="css"], p, span, div, li, label {
         font-family: 'Outfit', sans-serif;
+        font-size: 1.4rem !important;
     }
     
     .stApp {
@@ -216,6 +217,11 @@ if uploaded_file is not None:
             except Exception as e:
                 status.update(label="Failed to index PDF.", state="error")
                 st.error(f"Error details: {e}")
+                
+                # Write error to file for AI to read
+                import traceback
+                with open("error.log", "w") as f:
+                    f.write(traceback.format_exc())
 
 # Chat Section
 if st.session_state.vector_store is not None:
